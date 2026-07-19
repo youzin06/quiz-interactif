@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Écran d'accueil -->
+        <div id="home-screen" class="screen active">
+            <h1>Quiz Interactif</h1>
+            <p>Choisissez votre série de questions :</p>
+            <div class="series-selection">
+                <button onclick="startQuiz('serie1')">Série 1 : PHP, Java, Python</button>
+                <button onclick="startQuiz('serie2')">Série 2 : Culture G (Mali, Sénégal, Guinée, Congo)</button>
+                <button onclick="startQuiz('serie3')">Série 3 : Linux & Windows</button>
+            </div>
+        </div>
+
+        <!-- Écran du Quiz -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div id="timer-container">
+                    <div id="timer-circle">
+                        <span id="timer-text">2</span>
+                    </div>
+                </div>
+                <div id="progress">Question <span id="current-question-num">1</span>/20</div>
+            </div>
+
+            <div id="question-container">
+                <h2 id="question-text">La question s'affichera ici</h2>
+                <div id="options-container" class="options-grid">
+                    <!-- Les options seront générées ici -->
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+            <button id="next-btn" type="button" onclick="nextQuestion()" hidden>Question Suivante</button>
+            </div>
+        </div>
+
+        <!-- Écran de Résultat -->
+        <div id="result-screen" class="screen">
+            <h2>Résultat Final</h2>
+            <div class="score-display">
+                <span id="final-score">0</span> / 20
+            </div>
+            <p id="appreciation">Appréciation</p>
+            <button onclick="resetQuiz()">Recommencer</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
